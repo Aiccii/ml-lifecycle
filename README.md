@@ -1,93 +1,222 @@
-# ML-lifecycle
+# Machine Learning Lifecycle Project
 
+**Course**: Data & AI 5 / Artificial Intelligence
+**Team Members**: Souhaib O., Yassine H., Yassine A.
+**Dataset**: Telecom Customer Churn (7,043 instances × 21 features)
+**Objective**: Build and deploy a complete ML pipeline for customer churn prediction
 
+---
 
-## Getting started
+## Project Overview
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+This project demonstrates a complete machine learning lifecycle for predicting customer churn in a telecom company. The pipeline includes:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+1. **Exploratory Data Analysis (EDA)** - Understanding data quality, distributions, and relationships
+2. **Data Preprocessing** - Cleaning, imputation, feature engineering, and train/test splitting
+3. **Model Selection** - Training and comparing multiple algorithms with hyperparameter tuning
+4. **Evaluation** - Comprehensive performance analysis using appropriate metrics for imbalanced classification
+5. **Deployment** (Optional) - Exposing the trained model via REST API
 
-## Add your files
+---
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/Aic7i/ml-lifecycle.git
-git branch -M main
-git push -uf origin main
+ml-lifecycle/
+├── data/
+│   ├── raw/
+│   │   └── telecom_customer_churn.csv       # Original dataset
+│   └── processed/
+│       ├── train.csv                         # Training split (80%, stratified)
+│       └── test.csv                          # Test split (20%, stratified)
+├── notebooks/
+│   ├── 01_eda.ipynb                          # Exploratory Data Analysis
+│   ├── 02_preprocessing.ipynb                # Data preprocessing and splitting
+│   ├── 03_modeling.ipynb                     # Model training and tuning
+│   ├── 04_evaluation.ipynb                   # Model evaluation and comparison
+│   └── 05_deployment.ipynb                   # API deployment (optional)
+├── src/
+│   ├── data_preprocessing.py                 # Preprocessing utilities
+│   ├── feature_engineering.py                # Feature transformation functions
+│   ├── modeling.py                           # Model training utilities
+│   ├── evaluation.py                         # Metrics and visualization functions
+│   └── utils.py                              # Shared helper functions
+├── app/
+│   ├── main.py                               # Flask/FastAPI application (optional)
+│   └── requirements.txt                      # API dependencies
+├── models/                                   # Saved trained models (.pkl files)
+├── CLAUDE.md                                 # Claude Code integration guide
+└── README.md                                 # This file
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.com/Aic7i/ml-lifecycle/-/settings/integrations)
+## Dataset Description
 
-## Collaborate with your team
+**Source**: Telecom Customer Churn Dataset
+**Instances**: 7,043 customers
+**Features**: 21 columns (demographics, services, billing, contract details)
+**Target Variable**: `Churn` (Yes/No)
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+**Key Characteristics**:
+- Class imbalance: 26.5% churn rate (minority class)
+- Multicollinearity: `TotalCharges` correlates with `tenure` (r=0.83) and `MonthlyCharges` (r=0.65)
+- Missing values: 11 records in `TotalCharges` (linked to zero-tenure customers)
+- High-risk segments: Month-to-month contracts (42.7% churn), fiber optic users (41.9% churn)
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+## Getting Started
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Prerequisites
 
-***
+- Python 3.8+
+- Jupyter Notebook or JupyterLab
+- Required libraries: see `requirements.txt` (if provided) or install manually:
 
-# Editing this README
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn xgboost statsmodels
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Running the Notebooks
 
-## Suggestions for a good README
+Execute notebooks sequentially, as each depends on outputs from the previous step:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```bash
+jupyter notebook
+```
 
-## Name
-Choose a self-explaining name for your project.
+Then open and run in order:
+1. `notebooks/01_eda.ipynb`
+2. `notebooks/02_preprocessing.ipynb`
+3. `notebooks/03_modeling.ipynb`
+4. `notebooks/04_evaluation.ipynb`
+5. `notebooks/05_deployment.ipynb` (optional)
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**Important**: Use "Restart & Run All" to ensure reproducibility before final submission.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+---
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Key Findings from EDA
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+- **Missing Data**: 11 `TotalCharges` entries for zero-tenure customers (imputed using `MonthlyCharges × tenure`)
+- **Outliers**: Retained (represent legitimate high-value, long-tenure customers)
+- **Multicollinearity**: Strong correlation between `TotalCharges`, `tenure`, and `MonthlyCharges` (VIF analysis confirms; tree-based models recommended)
+- **Class Imbalance**: 26.5% churn rate requires stratified splitting and rebalancing techniques (SMOTE/class weights)
+- **High-Risk Churn Segments**:
+  - Month-to-month contracts: 42.7% churn
+  - Fiber optic customers: 41.9% churn
+  - Electronic check payment: 45.3% churn
+  - Senior citizens: 41.7% churn
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+---
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Preprocessing Pipeline
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+**Implemented in**: `src/data_preprocessing.py` and `notebooks/02_preprocessing.ipynb`
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+**Steps**:
+1. **Whitespace stripping** - Clean all text columns
+2. **Category normalization** - Collapse "No internet/phone service" to "No"
+3. **Type casting** - Convert numeric columns (handle `TotalCharges` errors)
+4. **Missing value imputation** - `TotalCharges = MonthlyCharges × tenure` for 11 records
+5. **Feature enrichment** - Derive 3 new features:
+   - `num_add_on_services`: Count of subscribed services (0-6)
+   - `has_internet_service`: Binary indicator
+   - `contract_month_to_month`: Binary indicator
+6. **Stratified train/test split** - 80/20 split with `random_state=42`
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+**Outputs**:
+- `data/processed/train.csv` (5,634 rows × 24 columns)
+- `data/processed/test.csv` (1,409 rows × 24 columns)
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+---
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Model Selection Strategy
+
+**Approach**: Compare multiple algorithms suitable for imbalanced binary classification
+
+**Candidate Models** (to be implemented in `03_modeling.ipynb`):
+- Logistic Regression (baseline linear model)
+- Random Forest (ensemble, handles multicollinearity)
+- XGBoost / LightGBM (gradient boosting, handles imbalance with `scale_pos_weight`)
+- Support Vector Machine (optional, with RBF kernel)
+- Neural Network (optional, if computational resources allow)
+
+**Hyperparameter Tuning**: GridSearchCV or RandomizedSearchCV with StratifiedKFold cross-validation
+
+**Evaluation Metrics**: ROC-AUC, Precision, Recall, F1-Score (prioritize recall to catch churners)
+
+---
+
+## Evaluation Criteria
+
+**Metrics** (from rubric):
+- Data Understanding & EDA: 15%
+- Implementation & Data Pipeline: 20%
+- Model Selection & Justification: 15%
+- Evaluation & Analysis: 20%
+- Individual Oral Defense: 30%
+- Deployment (Bonus): +5%
+
+**Quality Standards**:
+- All notebooks execute without errors (Restart & Run All)
+- Clear markdown explanations before code blocks
+- Justifications for all major decisions
+- Reproducibility (random seeds set, relative paths)
+- No data leakage (fit transformers only on training data)
+
+---
+
+## Team Contributions
+
+**Souhaib O.** - Data & Preprocessing Lead:
+- Notebook 01: EDA with visualizations, correlation analysis, VIF analysis
+- Notebook 02: Preprocessing Part 1 (cleaning, imputation, train/test split)
+- Modules: `src/data_preprocessing.py`, `src/utils.py`
+
+**Yassine A.** - Feature Engineering & Model Selection Lead:
+- Notebook 02: Preprocessing Part 2 (encoding, scaling, pipeline integration)
+- Notebook 03: Model training, hyperparameter tuning, model comparison
+- Modules: `src/feature_engineering.py`, `src/modeling.py`
+
+**Yassine H.** - Evaluation & Deployment Lead:
+- Notebook 04: Comprehensive evaluation, ROC curves, feature importance
+- Notebook 05: API deployment (optional)
+- Modules: `src/evaluation.py`, `app/main.py`
+
+---
+
+## Reproducibility Notes
+
+- **Random Seeds**: All stochastic operations use `random_state=42`
+- **Paths**: Relative paths used throughout (no hardcoded absolute paths)
+- **Dependencies**: Install packages listed in Prerequisites section
+- **Execution Order**: Run notebooks 01 → 05 sequentially
+
+---
+
+## Future Improvements
+
+- Add automated unit tests for `src/` modules
+- Implement SHAP values for model interpretability
+- Deploy API to cloud platform (AWS/GCP/Azure)
+- Add monitoring and drift detection for production use
+- Explore deep learning approaches (LSTM for temporal patterns)
+
+---
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project is submitted as coursework for Data & AI 5 / Artificial Intelligence.
+
+---
+
+## Contact
+
+For questions or collaboration, contact:
+- Souhaib O.
+- Yassine H.
+- Yassine A.
+
+**Submission Date**: October 27, 2025
