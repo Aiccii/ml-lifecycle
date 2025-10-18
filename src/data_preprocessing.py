@@ -109,6 +109,36 @@ def enrich_features(df: pd.DataFrame) -> pd.DataFrame:
     return frame
 
 
+def drop_unused_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Removes columns not needed for modeling : CustomerID"""
+    frame = df.copy()
+    if "customerID" in frame.columns:
+        frame = frame.drop(columns=["customerID"])
+    return frame
+
+
+
+def encode_binary_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Convert Yes/No and Male/Female columns to 1/0, for gender and churn"""
+    frame = df.copy()
+
+    binary_map = {"Yes": 1, "No": 0, "Male": 1, "Female": 0}
+    for col in frame.columns:
+        if frame[col].dtype == "object" and set(frame[col].dropna().unique()) <= set(binary_map.keys()):
+            frame[col] = frame[col].map(binary_map)
+    return frame
+
+def encode_categorical_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """One-hot encode remaining categorical variables."""
+    frame = df.copy()
+    categorical_cols = frame.select_dtypes(include="object").columns.tolist()
+    frame = pd.get_dummies(frame, columns=categorical_cols, drop_first=True)
+    return frame
+
+
+
+
+
 def basic_cleaning(df: pd.DataFrame) -> pd.DataFrame:
     """Apply the standard cleaning steps defined for the project."""
 
@@ -117,7 +147,11 @@ def basic_cleaning(df: pd.DataFrame) -> pd.DataFrame:
     frame = cast_numeric_columns(frame)
     frame = impute_total_charges(frame)
     frame = enrich_features(frame)
+    frame = drop_unused_columns(frame)
+    frame = encode_binary_columns(frame)
+    frame = encode_categorical_columns(frame)
     return frame
+
 
 
 def stratified_split(
