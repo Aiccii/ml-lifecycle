@@ -109,15 +109,24 @@ def enrich_features(df: pd.DataFrame) -> pd.DataFrame:
     return frame
 
 
-def basic_cleaning(df: pd.DataFrame) -> pd.DataFrame:
-    """Apply the standard cleaning steps defined for the project."""
+def drop_unused_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Removes columns not needed for modeling : CustomerID"""
+    frame = df.copy()
+    if "customerID" in frame.columns:
+        frame = frame.drop(columns=["customerID"])
+    return frame
 
+
+
+
+def basic_cleaning(df: pd.DataFrame) -> pd.DataFrame:
     frame = strip_whitespace(df)
     frame = normalise_categories(frame)
     frame = cast_numeric_columns(frame)
     frame = impute_total_charges(frame)
-    frame = enrich_features(frame)
+    frame = drop_unused_columns(frame)
     return frame
+
 
 
 def stratified_split(
@@ -161,3 +170,10 @@ def preprocess_dataset(
         utils.save_dataframe(split.test, output_test_path)
 
     return split
+
+
+# for the pipeline
+def preprocess(df):
+    df = basic_cleaning(df)
+    df = enrich_features(df)
+    return df
