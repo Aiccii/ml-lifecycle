@@ -170,3 +170,10 @@ def preprocess_dataset(
         utils.save_dataframe(split.test, output_test_path)
 
     return split
+
+
+# for the pipeline
+def preprocess(df):
+    df = basic_cleaning(df)
+    df = enrich_features(df)
+    return df

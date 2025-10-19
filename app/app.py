@@ -6,6 +6,8 @@ from pydantic import BaseModel
 import pandas as pd
 import joblib
 
+from src.data_preprocessing import preprocess
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
 
@@ -39,6 +41,7 @@ app = FastAPI()
 @app.post("/predict")
 def predict(data: Input):
     df = pd.DataFrame([data.model_dump()])
-    pred = model.predict(df)[0]
-    churn_label = "Yes" if pred == 1 else "No"
+    # new_data = preprocess(df)
+    prediction = model.predict(df)
+    churn_label = "Yes" if prediction[0] == 1 else "No"
     return {"churn_prediction": churn_label}
