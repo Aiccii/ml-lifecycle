@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction App</title>
+  <script src="js.js"></script>
+    <link rel="stylesheet" href="css.css">
+
+</head>
+<body>
+  <h2>Churn Prediction Input</h2>
+  <table id="inputTable">
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Gender</td><td>
+      <select id="gender"><option>Male</option><option>Female</option></select>
+    </td></tr>
+    <tr><td>SeniorCitizen</td><td><input type="number" id="SeniorCitizen" min="0" max="1" /></td></tr>
+    <tr><td>Partner</td><td>
+      <select id="Partner"><option>Yes</option><option>No</option></select>
+    </td></tr>
+    <tr><td>Dependents</td><td>
+      <select id="Dependents"><option>Yes</option><option>No</option></select>
+    </td></tr>
+    <tr><td>Tenure</td><td><input type="number" id="tenure" /></td></tr>
+    <tr><td>PhoneService</td><td>
+      <select id="PhoneService"><option>Yes</option><option>No</option></select>
+    </td></tr>
+    <tr><td>MultipleLines</td><td>
+      <select id="MultipleLines"><option>Yes</option><option>No</option><option>No phone service</option></select>
+    </td></tr>
+    <tr><td>InternetService</td><td>
+      <select id="InternetService"><option>DSL</option><option>Fiber optic</option><option>No</option></select>
+    </td></tr>
+    <tr><td>OnlineSecurity</td><td>
+      <select id="OnlineSecurity"><option>Yes</option><option>No</option><option>No internet service</option></select>
+    </td></tr>
+    <tr><td>OnlineBackup</td><td>
+      <select id="OnlineBackup"><option>Yes</option><option>No</option><option>No internet service</option></select>
+    </td></tr>
+    <tr><td>DeviceProtection</td><td>
+      <select id="DeviceProtection"><option>Yes</option><option>No</option><option>No internet service</option></select>
+    </td></tr>
+    <tr><td>TechSupport</td><td>
+      <select id="TechSupport"><option>Yes</option><option>No</option><option>No internet service</option></select>
+    </td></tr>
+    <tr><td>StreamingTV</td><td>
+      <select id="StreamingTV"><option>Yes</option><option>No</option><option>No internet service</option></select>
+    </td></tr>
+    <tr><td>StreamingMovies</td><td>
+      <select id="StreamingMovies"><option>Yes</option><option>No</option><option>No internet service</option></select>
+    </td></tr>
+    <tr><td>Contract</td><td>
+      <select id="Contract"><option>Month-to-month</option><option>One year</option><option>Two year</option></select>
+    </td></tr>
+    <tr><td>PaperlessBilling</td><td>
+      <select id="PaperlessBilling"><option>Yes</option><option>No</option></select>
+    </td></tr>
+    <tr><td>PaymentMethod</td><td>
+      <select id="PaymentMethod">
+        <option>Electronic check</option>
+        <option>Mailed check</option>
+        <option>Bank transfer (automatic)</option>
+        <option>Credit card (automatic)</option>
+      </select>
+    </td></tr>
+    <tr><td>MonthlyCharges</td><td><input type="number" id="MonthlyCharges" step="0.01" /></td></tr>
+    <tr><td>TotalCharges</td><td><input type="number" id="TotalCharges" step="0.01" /></td></tr>
+  </table>
+
+  <button onclick="sendData()">Predict</button>
+
+  <div id="result"></div>
+
+</body>
+</html>

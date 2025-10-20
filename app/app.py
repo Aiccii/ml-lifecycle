@@ -5,13 +5,16 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import pandas as pd
 import joblib
+from fastapi.middleware.cors import CORSMiddleware
 
-from src.data_preprocessing import preprocess
+# from src.data_preprocessing import preprocess
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
 
 model = joblib.load(os.path.join(BASE_DIR, "models/decision_tree.pkl"))
+
+
 
 
 # for validation
@@ -37,6 +40,15 @@ class Input(BaseModel):
     TotalCharges: float
 
 app = FastAPI()
+
+# for the website
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 
 @app.post("/predict")
 def predict(data: Input):
