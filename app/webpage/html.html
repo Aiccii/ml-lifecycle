@@ -3,74 +3,256 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prediction App</title>
-  <script src="/static/js.js"></script>
+  <title>Customer Churn Prediction</title>
   <link rel="stylesheet" href="/static/css.css">
-
 </head>
 <body>
-  <h2>Churn Prediction Input</h2>
-  <table id="inputTable">
-    <tr><th>Field</th><th>Value</th></tr>
-    <tr><td>Gender</td><td>
-      <select id="gender"><option>Male</option><option>Female</option></select>
-    </td></tr>
-    <tr><td>SeniorCitizen</td><td><input type="number" id="SeniorCitizen" min="0" max="1" /></td></tr>
-    <tr><td>Partner</td><td>
-      <select id="Partner"><option>Yes</option><option>No</option></select>
-    </td></tr>
-    <tr><td>Dependents</td><td>
-      <select id="Dependents"><option>Yes</option><option>No</option></select>
-    </td></tr>
-    <tr><td>Tenure</td><td><input type="number" id="tenure" /></td></tr>
-    <tr><td>PhoneService</td><td>
-      <select id="PhoneService"><option>Yes</option><option>No</option></select>
-    </td></tr>
-    <tr><td>MultipleLines</td><td>
-      <select id="MultipleLines"><option>Yes</option><option>No</option><option>No phone service</option></select>
-    </td></tr>
-    <tr><td>InternetService</td><td>
-      <select id="InternetService"><option>DSL</option><option>Fiber optic</option><option>No</option></select>
-    </td></tr>
-    <tr><td>OnlineSecurity</td><td>
-      <select id="OnlineSecurity"><option>Yes</option><option>No</option><option>No internet service</option></select>
-    </td></tr>
-    <tr><td>OnlineBackup</td><td>
-      <select id="OnlineBackup"><option>Yes</option><option>No</option><option>No internet service</option></select>
-    </td></tr>
-    <tr><td>DeviceProtection</td><td>
-      <select id="DeviceProtection"><option>Yes</option><option>No</option><option>No internet service</option></select>
-    </td></tr>
-    <tr><td>TechSupport</td><td>
-      <select id="TechSupport"><option>Yes</option><option>No</option><option>No internet service</option></select>
-    </td></tr>
-    <tr><td>StreamingTV</td><td>
-      <select id="StreamingTV"><option>Yes</option><option>No</option><option>No internet service</option></select>
-    </td></tr>
-    <tr><td>StreamingMovies</td><td>
-      <select id="StreamingMovies"><option>Yes</option><option>No</option><option>No internet service</option></select>
-    </td></tr>
-    <tr><td>Contract</td><td>
-      <select id="Contract"><option>Month-to-month</option><option>One year</option><option>Two year</option></select>
-    </td></tr>
-    <tr><td>PaperlessBilling</td><td>
-      <select id="PaperlessBilling"><option>Yes</option><option>No</option></select>
-    </td></tr>
-    <tr><td>PaymentMethod</td><td>
-      <select id="PaymentMethod">
-        <option>Electronic check</option>
-        <option>Mailed check</option>
-        <option>Bank transfer (automatic)</option>
-        <option>Credit card (automatic)</option>
-      </select>
-    </td></tr>
-    <tr><td>MonthlyCharges</td><td><input type="number" id="MonthlyCharges" step="0.01" /></td></tr>
-    <tr><td>TotalCharges</td><td><input type="number" id="TotalCharges" step="0.01" /></td></tr>
-  </table>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">📊</span>
+          <span class="logo-text">ChurnGuard AI</span>
+        </div>
+        <div class="header-subtitle">Customer Retention Intelligence Platform</div>
+      </div>
+    </header>
 
-  <button onclick="sendData()">Predict</button>
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Info Card -->
+      <div class="info-card">
+        <div class="info-icon">ℹ️</div>
+        <div class="info-content">
+          <h3>How It Works</h3>
+          <p>Enter customer details below to predict churn risk. Our AI model analyzes 19 key factors to provide accurate predictions.</p>
+        </div>
+      </div>
 
-  <div id="result"></div>
+      <!-- Form Card -->
+      <div class="form-card">
+        <h2 class="form-title">Customer Information</h2>
+        
+        <form id="churnForm">
+          <!-- Demographics Section -->
+          <div class="form-section">
+            <h3 class="section-title">👤 Demographics</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" class="form-control" required>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="SeniorCitizen">Senior Citizen</label>
+                <select id="SeniorCitizen" class="form-control" required>
+                  <option value="0">No</option>
+                  <option value="1">Yes</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="Partner">Has Partner</label>
+                <select id="Partner" class="form-control" required>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="Dependents">Has Dependents</label>
+                <select id="Dependents" class="form-control" required>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
+          <!-- Account Information -->
+          <div class="form-section">
+            <h3 class="section-title">📋 Account Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="tenure">Tenure (months)</label>
+                <input type="number" id="tenure" class="form-control" min="0" max="100" placeholder="e.g., 12" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="Contract">Contract Type</label>
+                <select id="Contract" class="form-control" required>
+                  <option value="Month-to-month">Month-to-month</option>
+                  <option value="One year">One year</option>
+                  <option value="Two year">Two year</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="PaperlessBilling">Paperless Billing</label>
+                <select id="PaperlessBilling" class="form-control" required>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="PaymentMethod">Payment Method</label>
+                <select id="PaymentMethod" class="form-control" required>
+                  <option value="Electronic check">Electronic check</option>
+                  <option value="Mailed check">Mailed check</option>
+                  <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                  <option value="Credit card (automatic)">Credit card (automatic)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Services -->
+          <div class="form-section">
+            <h3 class="section-title">📞 Phone Services</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="PhoneService">Phone Service</label>
+                <select id="PhoneService" class="form-control" required>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="MultipleLines">Multiple Lines</label>
+                <select id="MultipleLines" class="form-control" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No phone service">No phone service</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Internet Services -->
+          <div class="form-section">
+            <h3 class="section-title">🌐 Internet Services</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="InternetService">Internet Service</label>
+                <select id="InternetService" class="form-control" required>
+                  <option value="No">No</option>
+                  <option value="DSL">DSL</option>
+                  <option value="Fiber optic">Fiber optic</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="OnlineSecurity">Online Security</label>
+                <select id="OnlineSecurity" class="form-control" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="OnlineBackup">Online Backup</label>
+                <select id="OnlineBackup" class="form-control" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="DeviceProtection">Device Protection</label>
+                <select id="DeviceProtection" class="form-control" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="TechSupport">Tech Support</label>
+                <select id="TechSupport" class="form-control" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="StreamingTV">Streaming TV</label>
+                <select id="StreamingTV" class="form-control" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="StreamingMovies">Streaming Movies</label>
+                <select id="StreamingMovies" class="form-control" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No internet service">No internet service</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Billing Information -->
+          <div class="form-section">
+            <h3 class="section-title">💰 Billing Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="MonthlyCharges">Monthly Charges ($)</label>
+                <input type="number" id="MonthlyCharges" class="form-control" step="0.01" min="0" placeholder="e.g., 70.50" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="TotalCharges">Total Charges ($)</label>
+                <input type="number" id="TotalCharges" class="form-control" step="0.01" min="0" placeholder="e.g., 1500.00" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="resetForm()">
+              🔄 Reset Form
+            </button>
+            <button type="submit" class="btn btn-primary" id="predictBtn">
+              <span class="btn-text">🎯 Predict Churn Risk</span>
+              <span class="btn-loader" style="display: none;">⏳ Processing...</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Result Card -->
+      <div id="resultCard" class="result-card" style="display: none;">
+        <div class="result-content">
+          <div class="result-icon" id="resultIcon">✅</div>
+          <h3 class="result-title" id="resultTitle">Prediction Complete</h3>
+          <div class="result-prediction" id="resultPrediction"></div>
+          <div class="result-details" id="resultDetails"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Powered by Decision Tree ML Model (F1: 0.606, ROC-AUC: 0.834) • FastAPI Backend</p>
+      <p class="footer-links">
+        <a href="/docs" target="_blank">📖 API Docs</a> •
+        <a href="/redoc" target="_blank">📘 ReDoc</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="/static/js.js"></script>
 </body>
 </html>
