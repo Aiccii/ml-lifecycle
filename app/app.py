@@ -2,6 +2,8 @@ import os
 import sys
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 import pandas as pd
 import joblib
@@ -49,6 +51,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"]
 )
+
+# Mount static files (CSS, JS)
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "app/webpage")), name="static")
+
+# Serve the HTML page at root
+@app.get("/")
+def read_root():
+    return FileResponse(os.path.join(BASE_DIR, "app/webpage/html.html"))
 
 @app.post("/predict")
 def predict(data: Input):
