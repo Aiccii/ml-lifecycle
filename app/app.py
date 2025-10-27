@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
 
-model = joblib.load("./models/decision_tree.pkl")
+model = joblib.load("./models/gradient_boosting.pkl")
 
 
 
