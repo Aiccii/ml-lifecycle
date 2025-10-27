@@ -39,15 +39,21 @@ Naive Bayes generates 93 false negatives (missed churners) and 266 false positiv
 
 ### Model Performance Summary
 
-| Model | F1-Score | Precision | Recall | ROC-AUC | CV F1 Mean | Strengths | Weaknesses |
-|-------|----------|-----------|--------|---------|------------|-----------|------------|
-| **Naive Bayes** | **0.610** | 0.514 | **0.751** | 0.824 | **0.620** | Highest F1 & recall, very fast | Higher false positive rate |
-| Logistic Regression | 0.596 | 0.650 | 0.551 | 0.841 | 0.599 | Fast, interpretable coefficients | Assumes linearity |
-| Gradient Boosting | 0.586 | **0.668** | 0.521 | **0.843** | 0.573 | Highest AUC and precision | Lower recall, slow training |
-| Random Forest | 0.575 | 0.671 | 0.503 | 0.842 | 0.561 | Robust ensemble | Lower recall, less interpretable |
-| KNN | 0.571 | 0.575 | 0.567 | 0.811 | 0.575 | Simple, non-parametric | Moderate performance |
-| SVM | 0.569 | 0.618 | 0.527 | 0.827 | 0.585 | Handles non-linearity | Computationally expensive |
-| Decision Tree | 0.532 | 0.543 | 0.521 | 0.750 | 0.532 | Interpretable rules | **Worst performance overall** |
+| Model | Accuracy | F1-Score | Precision | Recall | ROC-AUC | Avg Precision | CV Mean | CV Std |
+|-------|----------|----------|-----------|--------|---------|---------------|---------|--------|
+| **Naive Bayes** | 0.745 | **0.610** | 0.514 | **0.751** | 0.824 | 0.593 | **0.620** | 0.022 |
+| Logistic Regression | 0.802 | 0.596 | 0.650 | 0.551 | 0.841 | 0.627 | 0.599 | 0.026 |
+| Gradient Boosting | **0.804** | 0.586 | **0.668** | 0.521 | **0.843** | 0.649 | 0.573 | 0.021 |
+| Random Forest | 0.803 | 0.575 | 0.671 | 0.503 | 0.842 | **0.653** | 0.562 | 0.032 |
+| KNN | 0.774 | 0.571 | 0.575 | 0.567 | 0.811 | 0.577 | 0.575 | 0.016 |
+| SVM | 0.788 | 0.569 | 0.618 | 0.527 | 0.827 | 0.622 | 0.585 | 0.027 |
+| Decision Tree | 0.757 | 0.532 | 0.543 | 0.521 | 0.750 | 0.503 | 0.532 | 0.010 |
+
+**Key Insights:**
+- **Naive Bayes**: Best F1-score, highest recall, highest CV mean - optimal for maximizing churner capture
+- **Gradient Boosting**: Highest ROC-AUC, highest precision - best for budget-constrained retention
+- **Random Forest**: Highest average precision (0.653) - strong precision-recall balance
+- **Decision Tree**: Consistently worst across all metrics - not recommended for production
 
 ---
 
