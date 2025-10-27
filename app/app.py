@@ -9,12 +9,11 @@ import pandas as pd
 import joblib
 from fastapi.middleware.cors import CORSMiddleware
 
-# from src.data_preprocessing import preprocess
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
 
-model = joblib.load("./models/gradient_boosting.pkl")
+model = joblib.load("./models/naive_bayes.pkl")
 
 
 
