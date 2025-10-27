@@ -13,7 +13,7 @@
 All seven models significantly outperform random classification, with ROC-AUC scores ranging from 0.750 to 0.843. Naive Bayes achieves the best F1-score (0.610) and highest recall (0.751), making it optimal for maximizing churner capture. Gradient Boosting leads in ROC-AUC (0.843) and precision (0.668) but misses more churners. Decision Tree performs worst across all metrics (F1: 0.532, ROC-AUC: 0.750).
 
 ### Confusion Matrix Analysis
-Naive Bayes achieves the highest recall with 281 true positives (correctly identified churners), catching 75% of all churners. This comes at the cost of 266 false positives (false alarms), representing potential wasted retention budget. Gradient Boosting shows the opposite pattern with high precision (248 true positives, only 123 false positives) but misses more churners (126 false negatives). Decision Tree performs worst overall with only 195 true positives and 179 missed churners. The optimal choice depends on business priorities: Naive Bayes for maximizing churner capture when retention costs are low, Gradient Boosting for budget-constrained campaigns requiring high precision.
+Naive Bayes achieves the highest recall with 281 true positives (correctly identified churners), catching 75% of all churners. This comes at the cost of 266 false positives (false alarms), representing potential wasted retention budget. Gradient Boosting shows the opposite pattern with high precision (195 true positives, only 97 false positives) but misses more churners (179 false negatives). Decision Tree performs worst overall with only 195 true positives and 179 missed churners. The optimal choice depends on business priorities: Naive Bayes for maximizing churner capture when retention costs are low, Gradient Boosting for budget-constrained campaigns requiring high precision.
 
 ### ROC-AUC Analysis
 Gradient Boosting achieves the highest ROC-AUC (0.843), indicating superior ability to discriminate churners from non-churners across all threshold settings. Random Forest (0.842) and Logistic Regression (0.841) follow closely behind. Naive Bayes achieves a solid ROC-AUC of 0.824, confirming its discriminative power despite higher false positive rates. Decision Tree significantly underperforms with ROC-AUC of 0.750, the lowest among all models. For imbalanced data like churn prediction (26.5% churn rate), ROC-AUC alone should not drive model selection—F1-score and precision-recall curves provide more relevant insights.
@@ -66,7 +66,7 @@ Naive Bayes generates 93 false negatives (missed churners) and 266 false positiv
 - Naturally handles mixed categorical/numerical data common in customer datasets
 
 **Trade-offs Accepted**:
-- Lower precision (0.514) generates 266 false positives (19% of predictions are false alarms)
+- Lower precision (0.514) generates 266 false positives (49% of churn predictions are false alarms)
 - Accepted because: retention cost (email, discount) << customer lifetime value lost to churn
 - Assumes feature independence (violated in reality) but empirically outperforms alternatives
 - Less interpretable than Logistic Regression or Decision Tree
