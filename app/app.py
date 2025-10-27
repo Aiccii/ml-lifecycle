@@ -51,10 +51,8 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-# Mount static files (CSS, JS)
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "app/webpage")), name="static")
 
-# Serve the HTML page at root
 @app.get("/")
 def read_root():
     return FileResponse(os.path.join(BASE_DIR, "app/webpage/html.html"))
@@ -62,7 +60,6 @@ def read_root():
 @app.post("/predict")
 def predict(data: Input):
     df = pd.DataFrame([data.model_dump()])
-    # new_data = preprocess(df)
     prediction = model.predict(df)
     churn_label = "Yes" if prediction[0] == 1 else "No"
     return {"churn_prediction": churn_label}
